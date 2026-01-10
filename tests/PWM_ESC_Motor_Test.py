@@ -5,7 +5,7 @@ import time
 import sys
 
 # ===== Configuration =====
-SERIAL_PORT = '/dev/ttyTHS1'
+SERIAL_PORT = '/dev/ttyUSB0'
 BAUD_RATE = 115200
 MAX_TEST_SPEED = 70  # (0-255)
 
@@ -117,34 +117,29 @@ def main():
 
         stop()  # safety first
 
-        forward(70)
-        time.sleep(10)
 
-        backward(70)
+        # forward(MAX_TEST_SPEED-40)
+        # time.sleep(1)
+
+        # backward(MAX_TEST_SPEED)
+        # time.sleep(1)
+
+        pivot_left(MAX_TEST_SPEED)
         time.sleep(1)
 
-        turn_left(90)
-        time.sleep(1)
+        # pivot_right(MAX_TEST_SPEED)
+        # time.sleep(1)
 
-        turn_right(90)
-        time.sleep(1)
-
-        pivot_left(90)
-        time.sleep(1)
-
-        pivot_right(90)
-        time.sleep(1)
-
-        gradual_acceleration()
+        # gradual_acceleration()
 
         stop()
 
-        print("\nLED TEST:")
-        set_led_brightness(128)
-        time.sleep(1)
-        set_led_brightness(255)
-        time.sleep(1)
-        set_led_brightness(0)
+        # print("\nLED TEST:")
+        # set_led_brightness(128)
+        # time.sleep(1)
+        # set_led_brightness(255)
+        # time.sleep(1)
+        # set_led_brightness(0)
 
         print("\n===== TEST SEQUENCE COMPLETE =====")
 

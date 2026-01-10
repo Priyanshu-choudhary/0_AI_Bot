@@ -21,7 +21,8 @@ def gstreamer_pipeline(
     )
 
 # Initialize CSI camera
-cap = cv2.VideoCapture(gstreamer_pipeline(sensor_id=0, flip_method=0), cv2.CAP_GSTREAMER)
+# cap = cv2.VideoCapture(gstreamer_pipeline(sensor_id=0, flip_method=0), cv2.CAP_GSTREAMER)
+cap = cv2.VideoCapture(0)
 
 # Step 2: Select the same dictionary used to print the marker
 aruco_dict = aruco.getPredefinedDictionary(aruco.DICT_7X7_1000)
